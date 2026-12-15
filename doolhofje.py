@@ -7,6 +7,7 @@ Created on Wed Dec  2 17:59:59 2026
 
 import numpy as np
 from maze_env import make_maze, plot_maze
+import matplotlib.pyplot as plt
 
 
 def check(path, start, maze):
@@ -45,66 +46,82 @@ def check(path, start, maze):
     return valid
 
 
-def up(loc):
-    return (loc[0] - 1, loc[1])
 
-def down(loc):
-    return loc + np.array([1,0])
-
-def left(loc):
-    return loc + np.array([0,-1])
-
-def right(loc):
-    return loc + np.array([0,1])
-
-def end(maze):
-    """ calculates the locations of the end of the maze, 
-    returns the coordinates """
-    
-    for i in range(n-1):
-        if maze[0,i] == False: 
-            end_cords = [0, i]
-            break 
+#Idee 1
+def way_out(maze, start):
+    def end(maze):
+        """ bepaalt eindpunt """
         
-        if maze[i,0] == False:
-            end_cords = [i, 0]
-            break 
+        for i in range(n-1):
+            if maze[0,i] == False: 
+                end_cords = [0, i]
+                break 
+            
+            if maze[i,0] == False:
+                end_cords = [i, 0]
+                break 
+            
+            if maze[i, n-1] == False:
+                end_cords = [i, n-1]
+                break
+            
+            if maze[n-1, i] == False:
+                end_cords = [n-1, i]
+                break
         
-        if maze[i, n-1] == False:
-            end_cords = [i, n-1]
-            break
         
-        if maze[n-1, i] == False:
-            end_cords = [n-1, i]
-            break
+        return end_cords
     
+    #Startwaarden
+    eindpunt = end(maze)
+    loc = start 
     
-    return end_cords
+    #Lijsten
+    pad = [loc]
+    geweest = [tuple(loc)]
+    
+    #Richtingen
+    def up(loc):
+        return (loc + np.array([-1, 0]))
 
-def opties(maze, loc):
-    opties = np.array([])
+    def down(loc):
+        return loc + np.array([1,0])
+
+    def left(loc):
+        return loc + np.array([0,-1])
+
+    def right(loc):
+        return loc + np.array([0,1])
     
-    if maze[up(loc)] == False:
-        opties.append(up(loc))
-    
-    if maze[right(loc)] == False:
-        opties.append(right(loc))
-    
-    if maze[down(loc)] == False:
-        opties.append(down(loc))
+    #Uitweg vinden
+    while tuple(loc) != tuple(eindpunt):
         
-    if maze[left(loc)] == False:
-        opties.append(left(loc))
+       #Alle richtingen checken    
+        for stap in [up(loc), down(loc), left(loc), right(loc)]:    
+            rij, kolom = stap
+            
+            if maze[rij, kolom] == False and tuple(stap) not in geweest: 
+               loc = stap 
+               pad.append(loc) 
+               geweest.append(tuple(loc))            
+               break 
+        else: 
+            pad.pop()
+            loc = pad[-1]
+       
+    return np.array(pad)
     
-    return opties 
 
 
-n = 7
+
+n = 305
 seed = 3
 maze, start = make_maze(n=n, seed=seed)
-path = np.array([start, left(start)])
 
-fig = plot_maze(maze, start, path)
+path = way_out(maze, start)
+fig = plot_maze(maze, start)
+plot_maze(maze, start, path=path, fig=fig)
+print(check(path, start, maze))
 
 
 
