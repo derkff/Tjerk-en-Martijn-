@@ -1,0 +1,23 @@
+# -*- coding: utf-8 -*-
+"""
+Created on Tue Dec 15 14:36:17 2026
+
+@author: derkf
+"""
+
+# Python cache files 
+__pycache__/ 
+*.py[cod] 
+
+# Virtual environments 
+.venv/ 
+venv/ 
+
+# Spyder settings 
+.spyproject/ 
+
+# Jupyter Notebook checkpoints 
+.ipynb_checkpoints/ 
+
+# Local secrets 
+.env
