@@ -11,7 +11,7 @@ def model(n, a, c):
     return c * (n ** a)
 
 
-amount = 12
+amount = 15
 
 n_values = []
 time_values_1 = []
@@ -49,9 +49,9 @@ print(time_values_2)
 fig, assen = plt.subplots(1, 3, figsize=(15, 4))
 
 for tijden, naam in [(time_values_1, "idee 1"), (time_values_2, "idee 2")]:
-    assen[0].plot(n_values, tijden, "o-", label=naam)
-    assen[1].semilogy(n_values, tijden, "o-", label=naam)
-    assen[2].loglog(n_values, tijden, "o-", label=naam)
+    assen[0].plot(n_values, tijden, "o", label=naam)
+    assen[1].semilogy(n_values, tijden, "o", label=naam)
+    assen[2].loglog(n_values, tijden, "o", label=naam)
 
 for ax in assen:
     ax.set_xlabel("Maze grootte n")
@@ -89,3 +89,8 @@ plt.xlabel("n waardes")
 plt.ylabel("tijd waardes (seconden)")
 plt.legend()
 plt.show()
+
+print('idee 1 tijd met n = 1.000.000 = ', model(1000000, a_1, c_1),
+      ' s ', ' = ',model(1000000, a_1, c_1)/86400, ' dagen ')
+print('idee 2 tijd met n = 1.000.000 = ', model(1000000, a_2, c_2),
+      ' s ', ' = ',model(1000000, a_2, c_2)/86400, ' dagen ')

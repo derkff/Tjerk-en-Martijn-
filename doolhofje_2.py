@@ -70,18 +70,31 @@ def end(maze):
     return end_cords
 
 def up(loc):
+    " retuns the same coordinates put + [-1,0]"
     return (loc + np.array([-1, 0]))
 
 def down(loc):
+    " retuns the same coordinates put + [1,0]"
     return loc + np.array([1,0])
 
 def left(loc):
+    " retuns the same coordinates put + [0,-1]"
     return loc + np.array([0,-1])
 
 def right(loc):
+    " retuns the same coordinates put + [0,1]"
     return loc + np.array([0,1])
 
 def way_out(maze, start):
+    """solves with an algorithm the maze, 
+    input: 
+        - maze(Boolean)
+        - start coordinates
+    output: 
+        - the path
+        """
+    
+    
     #Startwaarden
     eindpunt = end(maze)
     loc = start 
@@ -113,7 +126,6 @@ def way_out(maze, start):
         else: 
             pad.pop()
             loc = pad[-1]
-       
     return np.array(pad)
     
 
