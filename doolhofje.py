@@ -114,8 +114,8 @@ def way_out(maze, start):
 
 
 
-n = 9 
-seed = None
+n = 101
+seed = 2
 maze, start = make_maze(n=n, seed=seed)
 
 start_time = time.perf_counter()

@@ -93,9 +93,16 @@ def way_out(maze, start):
     
     #Uitweg vinden
     while tuple(loc) != tuple(eindpunt):
+        opties = np.array([up(loc), down(loc), left(loc), right(loc)])
+        afstand = np.hypot(
+            opties[:, 0] - eindpunt[0],
+            opties[:, 1] - eindpunt[1])
+
+        volgorde = np.argsort(afstand)
+        opties = opties[volgorde] 
         
        #Alle richtingen checken    
-        for stap in [up(loc), down(loc), left(loc), right(loc)]:    
+        for stap in opties:    
             rij, kolom = stap
             
             if maze[rij, kolom] == False and tuple(stap) not in geweest: 
@@ -112,8 +119,8 @@ def way_out(maze, start):
 
 
 
-n = 9 
-seed = None
+n = 101
+seed = 2
 maze, start = make_maze(n=n, seed=seed)
 
 start_time = time.perf_counter()
