@@ -131,7 +131,7 @@ def way_out(maze, start, fig):
     return np.array(pad)
 
 
-n = 101
+n = 51
 seed = None
 maze, start = make_maze(n=n, seed=seed)
 
