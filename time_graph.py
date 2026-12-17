@@ -11,7 +11,7 @@ def model(n, a, c):
     return c * (n ** a)
 
 
-amount = 15
+amount = 7
 
 n_values = []
 time_values_1 = []
